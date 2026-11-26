@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="transparent" />
+  <title>Liquid — Игровой оверлей</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="overlay.css" />
+</head>
+<body>
+  <main class="overlay-stage" id="overlay">
+    <section class="overlay-panel" aria-label="Игровой центр Liquid">
+      <header class="overlay-header">
+        <div class="overlay-brand">
+          <span class="overlay-mark"><i></i><i></i><i></i></span>
+          <span class="overlay-brand-copy"><strong>LIQUID</strong><small>GAME CONTROL CENTER</small></span>
+        </div>
+        <div class="overlay-header-status"><span class="status-pulse"></span><span>В ИГРЕ</span></div>
+        <div class="overlay-header-right">
+          <div class="overlay-clock"><small>СИСТЕМНОЕ ВРЕМЯ</small><strong id="overlay-clock">00:00</strong></div>
+          <button class="overlay-close" id="overlay-close" type="button" aria-label="Закрыть оверлей" title="Закрыть · Esc">
+            <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="overlay-main">
+        <section class="overlay-current-game">
+          <div class="overlay-cover-frame">
+            
+            <div class="overlay-cover-gloss"></div>
+            <span class="cover-corner">NOW PLAYING</span>
+          </div>
+          <div class="overlay-game-copy">
+            <div class="overlay-eyebrow"><span class="tiny-live"></span><span>АКТИВНАЯ ИГРА</span></div>
+            <h1 id="overlay-game-title">Игра</h1>
+            <p><span id="overlay-game-genre-text">ИГРА</span><i></i>PC</p>
+            <div class="overlay-game-state"><span class="state-orb"></span><span>Управление игрой</span><span class="state-divider"></span><span id="overlay-local-date"></span></div>
+          </div>
+        </section>
+
+        <section class="overlay-actions" aria-label="Быстрые действия">
+          <div class="overlay-section-label">БЫСТРЫЕ ДЕЙСТВИЯ <span>01 — 04</span></div>
+          <div class="overlay-action-grid">
+            <button class="overlay-action overlay-action--resume" id="btn-resume" data-action="resume" type="button">
+              <span class="action-icon"><svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></svg></span>
+              <span class="action-copy"><strong>Вернуться в игру</strong><small>Продолжить с того же места</small></span>
+              <span class="action-arrow"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+            </button>
+            <button class="overlay-action" id="btn-settings" data-action="settings" type="button">
+              <span class="action-icon action-icon--blue"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="m19.4 13.5 1.1.9-1.7 3-1.4-.5a7.8 7.8 0 0 1-1.8 1l-.3 1.5h-3.5l-.3-1.5a7.8 7.8 0 0 1-1.8-1l-1.4.5-1.7-3 1.1-.9a7.1 7.1 0 0 1 0-2.1l-1.1-.9 1.7-3 1.4.5a7.8 7.8 0 0 1 1.8-1l.3-1.5h3.5l.3 1.5a7.8 7.8 0 0 1 1.8 1l1.4-.5 1.7 3-1.1.9a7.1 7.1 0 0 1 0 2.1Z"/></svg></span>
+              <span class="action-copy"><strong>Настройки</strong><small>Параметры лаунчера</small></span>
+              <span class="action-arrow"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+            </button>
+            <button class="overlay-action overlay-action--danger" id="btn-kill-game" data-action="exit-game" type="button">
+              <span class="action-icon action-icon--red"><svg viewBox="0 0 24 24"><path d="M5 7h14M9 7V4.5h6V7m-8 0 1 13h8l1-13M10 10.5v6m4-6v6"/></svg></span>
+              <span class="action-copy"><strong>Выйти из игры</strong><small>Закрыть текущий процесс</small></span>
+              <span class="action-arrow"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+            </button>
+            <button class="overlay-action overlay-action--danger" id="btn-quit-launcher" data-action="exit-launcher" type="button">
+              <span class="action-icon action-icon--red"><svg viewBox="0 0 24 24"><path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10M15 8l4 4-4 4m4-4H9"/></svg></span>
+              <span class="action-copy"><strong>Выйти из лаунчера</strong><small>Закрыть Liquid полностью</small></span>
+              <span class="action-arrow"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <footer class="overlay-footer">
+        <div class="overlay-shortcuts"><kbd>ESC</kbd><span>ВЕРНУТЬСЯ В ИГРУ</span><i></i><kbd>CTRL</kbd><b>+</b><kbd>SHIFT</kbd><b>+</b><kbd>G</kbd><span>ОВЕРЛЕЙ</span></div>
+        <div class="overlay-version">LIQUID <span>·</span> CONTROL CENTER</div>
+      </footer>
+
+      <div class="overlay-toast" id="overlay-toast" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="overlay.js"></script>
+</body>
+</html>
